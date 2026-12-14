@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package jobs;
+
+message Job {
+    string prompt = 1;
+    int32 max_new_tokens = 2;
+}
+
+message ModelResponse{
+    string model_response =1;
+}
+
+service Worker{
+    rpc ChatBot(Job) returns(ModelResponse);
+}
